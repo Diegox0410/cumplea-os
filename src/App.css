@@ -1,0 +1,483 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,
+body,
+#root{
+  width:100%;
+  min-height:100vh;
+  overflow-x:hidden;
+  font-family:'Trebuchet MS',sans-serif;
+}
+
+/* ==================================
+   FONDO TIPO VIDEOJUEGO
+================================== */
+
+body{
+
+  background:
+  linear-gradient(
+    to bottom,
+    #4fc3f7 0%,
+    #81d4fa 30%,
+    #4caf50 100%
+  );
+
+  position:relative;
+}
+
+/* Sol */
+
+body::before{
+
+  content:"";
+
+  position:fixed;
+
+  top:40px;
+  right:60px;
+
+  width:120px;
+  height:120px;
+
+  border-radius:50%;
+
+  background:#ffeb3b;
+
+  box-shadow:
+    0 0 40px #ffeb3b,
+    0 0 80px #ffeb3b;
+
+  z-index:-1;
+}
+
+/* Césped */
+
+body::after{
+
+  content:"";
+
+  position:fixed;
+
+  left:0;
+  bottom:0;
+
+  width:100%;
+  height:120px;
+
+  background:
+  repeating-linear-gradient(
+    90deg,
+    #2e7d32,
+    #2e7d32 30px,
+    #388e3c 30px,
+    #388e3c 60px
+  );
+
+  z-index:-1;
+}
+
+/* ==================================
+   CONTENEDOR
+================================== */
+
+.container{
+
+  width:100%;
+
+  min-height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  padding:30px;
+}
+
+/* ==================================
+   TARJETA
+================================== */
+
+.card{
+
+  width:100%;
+  max-width:900px;
+
+  background:
+    rgba(255,255,255,.92);
+
+  backdrop-filter:blur(10px);
+
+  border-radius:30px;
+
+  padding:35px;
+
+  text-align:center;
+
+  box-shadow:
+    0 25px 50px rgba(0,0,0,.25);
+
+  animation:
+    aparecer .4s ease;
+}
+
+/* ==================================
+   TITULOS
+================================== */
+
+h1{
+
+  color:#ff2d75;
+
+  margin-bottom:15px;
+
+  font-size:2rem;
+
+  text-shadow:
+    2px 2px 6px rgba(0,0,0,.15);
+}
+
+h2{
+
+  color:#444;
+
+  margin-top:10px;
+  margin-bottom:10px;
+}
+
+p{
+
+  color:#333;
+  font-size:18px;
+}
+
+/* ==================================
+   BOTONES PREMIUM
+================================== */
+
+.arcade-btn{
+
+  border:none;
+
+  padding:18px 40px;
+
+  border-radius:999px;
+
+  background:
+  linear-gradient(
+    135deg,
+    #ff5fa2,
+    #ff2d75
+  );
+
+  color:white;
+
+  font-size:18px;
+  font-weight:bold;
+
+  cursor:pointer;
+
+  margin-top:20px;
+
+  transition:.25s;
+
+  box-shadow:
+    0 10px 25px rgba(255,45,117,.4);
+}
+
+.arcade-btn:hover{
+
+  transform:
+    translateY(-4px)
+    scale(1.06);
+
+  box-shadow:
+    0 15px 35px rgba(255,45,117,.5);
+}
+
+.arcade-btn:active{
+
+  transform:
+    scale(.94);
+}
+
+/* ==================================
+   GATO NORMAL
+================================== */
+
+.gato{
+
+  width:240px;
+  height:240px;
+
+  object-fit:contain;
+
+  border-radius:25px;
+
+  margin-bottom:20px;
+
+  box-shadow:
+    0 15px 30px rgba(0,0,0,.25);
+
+  animation:
+    flotar 3s ease-in-out infinite;
+}
+
+/* ==================================
+   ZONA DE JUEGO
+================================== */
+
+.zona-gato{
+
+  position:relative;
+
+  width:100%;
+  height:500px;
+
+  margin-top:25px;
+
+  border-radius:25px;
+
+  overflow:hidden;
+
+  border:5px dashed #ff66b2;
+
+  background:
+    rgba(255,255,255,.35);
+}
+
+/* ==================================
+   GATO QUE ESCAPA
+================================== */
+
+.gato-movil{
+
+  position:absolute;
+
+  width:180px;
+
+  object-fit:contain;
+
+  cursor:pointer;
+
+  user-select:none;
+
+  transition:
+    top .08s linear,
+    left .08s linear,
+    width .12s ease;
+
+  z-index:100;
+}
+
+.gato-movil:hover{
+
+  transform:
+    scale(1.1)
+    rotate(8deg);
+}
+
+/* ==================================
+   GATOS FALSOS
+================================== */
+
+.gato-falso{
+
+  position:absolute;
+
+  width:120px;
+
+  object-fit:contain;
+
+  cursor:pointer;
+
+  opacity:.85;
+
+  animation:
+    falsoFlota 2s infinite;
+
+  z-index:50;
+}
+
+.gato-falso:hover{
+
+  transform:
+    scale(1.15)
+    rotate(8deg);
+}
+
+/* ==================================
+   MENSAJES FINALES
+================================== */
+
+.mensaje-final{
+
+  max-width:700px;
+
+  margin:15px auto;
+
+  padding:20px;
+
+  border-radius:20px;
+
+  background:white;
+
+  font-size:22px;
+
+  box-shadow:
+    0 10px 25px rgba(0,0,0,.15);
+}
+
+/* ==================================
+   LLUVIA DE GATOS
+================================== */
+
+.lluvia{
+
+  display:flex;
+
+  flex-wrap:wrap;
+
+  justify-content:center;
+
+  gap:12px;
+
+  margin-top:30px;
+}
+
+.mini-gato{
+
+  width:90px;
+  height:90px;
+
+  object-fit:cover;
+
+  border-radius:15px;
+
+  box-shadow:
+    0 5px 15px rgba(0,0,0,.15);
+
+  animation:
+    rebote 2s infinite;
+}
+
+/* ==================================
+   AUDIO
+================================== */
+
+audio{
+
+  margin-top:20px;
+
+  width:100%;
+  max-width:500px;
+}
+
+/* ==================================
+   ANIMACIONES
+================================== */
+
+@keyframes aparecer{
+
+  from{
+    opacity:0;
+    transform:scale(.85);
+  }
+
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+@keyframes flotar{
+
+  0%{
+    transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(-10px);
+  }
+
+  100%{
+    transform:translateY(0);
+  }
+}
+
+@keyframes rebote{
+
+  0%{
+    transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(-8px);
+  }
+
+  100%{
+    transform:translateY(0);
+  }
+}
+
+@keyframes falsoFlota{
+
+  0%{
+    transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(-10px);
+  }
+
+  100%{
+    transform:translateY(0);
+  }
+}
+
+/* ==================================
+   RESPONSIVE
+================================== */
+
+@media(max-width:768px){
+
+  .card{
+
+    padding:20px;
+  }
+
+  .gato{
+
+    width:180px;
+    height:180px;
+  }
+
+  .gato-movil{
+
+    width:120px !important;
+  }
+
+  .gato-falso{
+
+    width:80px;
+  }
+
+  .mensaje-final{
+
+    font-size:18px;
+  }
+
+  .arcade-btn{
+
+    width:100%;
+  }
+
+  .zona-gato{
+
+    height:400px;
+  }
+}
